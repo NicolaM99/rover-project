@@ -1,0 +1,10 @@
+# Configurazione produzione
+wifi:
+  ssid: "rover-prod"
+  password: "securepass"
+logging:
+  level: "INFO"
+hardware:
+  motors: 2
+  ultrasonic_sensors: 2
+  camera: true 

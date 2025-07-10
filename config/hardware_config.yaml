@@ -1,0 +1,9 @@
+# Configurazione hardware
+motors:
+  type: "stepper"
+  driver: "A4988"
+  steps_per_rev: 200
+ultrasonic:
+  model: "HC-SR04"
+camera:
+  model: "Pi Camera" 

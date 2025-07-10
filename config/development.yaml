@@ -1,0 +1,10 @@
+# Configurazione sviluppo
+wifi:
+  ssid: "rover-dev"
+  password: "password123"
+logging:
+  level: "DEBUG"
+hardware:
+  motors: 2
+  ultrasonic_sensors: 2
+  camera: true 
