@@ -74,9 +74,15 @@ def validate_config(raw: Any) -> Dict[str, Any]:
         if not isinstance(wifi_cfg, dict):
             raise ConfigValidationError("'wifi' must be a mapping.")
         wifi_copy = dict(wifi_cfg)
+        insecure_defaults = {"password123", "securepass", "admin", "changeme", "password"}
         env_pw = os.environ.get("ROVER_WIFI_PASSWORD")
         if env_pw is not None:
             wifi_copy["password"] = env_pw
+        pw_val = wifi_copy.get("password")
+        if isinstance(pw_val, str) and pw_val.strip().lower() in insecure_defaults:
+            raise ConfigValidationError(
+                "Insecure default Wi-Fi password is not permitted; set ROVER_WIFI_PASSWORD."
+            )
         validated["wifi"] = wifi_copy
 
     # Safety limits (merged with safe defaults and strictly bounds-checked)

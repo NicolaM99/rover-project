@@ -1,10 +1,10 @@
-# Configurazione sviluppo
+# Configurazione sviluppo (imposta ROVER_WIFI_PASSWORD via variabile d'ambiente)
 wifi:
   ssid: "rover-dev"
-  password: "password123"
+  password: ""
 logging:
   level: "DEBUG"
 hardware:
   motors: 2
   ultrasonic_sensors: 2
-  camera: true 
+  camera: true
