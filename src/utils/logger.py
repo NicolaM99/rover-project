@@ -1,5 +1,5 @@
 import logging
-from typing import Optional
+
 
 def setup_logger(name: str, level: int = logging.INFO) -> logging.Logger:
     """Configura un logger strutturato."""
@@ -10,4 +10,4 @@ def setup_logger(name: str, level: int = logging.INFO) -> logging.Logger:
     if not logger.handlers:
         logger.addHandler(handler)
     logger.setLevel(level)
-    return logger 
+    return logger

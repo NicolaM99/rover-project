@@ -1,6 +1,7 @@
 import logging
 from typing import Any
 
+
 class ObjectDetection:
     """Modulo di object detection."""
     def __init__(self, model_path: str) -> None:
@@ -13,4 +14,4 @@ class ObjectDetection:
         """Rileva oggetti in un frame."""
         self.logger.debug("Rilevamento oggetti in corso...")
         # TODO: implementazione rilevamento
-        return [] 
+        return []

@@ -1,5 +1,6 @@
 import logging
 
+
 class WiFiHandler:
     """Gestione della connessione WiFi."""
     def __init__(self, ssid: str, password: str) -> None:
@@ -12,4 +13,4 @@ class WiFiHandler:
         """Connette il rover alla rete WiFi."""
         self.logger.info("Connessione WiFi in corso...")
         # TODO: implementazione connessione
-        return True 
+        return True
