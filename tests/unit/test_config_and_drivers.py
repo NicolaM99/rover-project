@@ -125,3 +125,15 @@ def test_headless_camera_and_computer_vision_without_hardware() -> None:
     assert frame2["frame_id"] == 2
     cv_mod.close()
     assert mock_cam.closed is True
+
+
+def test_insecure_default_wifi_password_rejected(tmp_path):
+    bad_cfg = tmp_path / "bad_prod.yaml"
+    bad_cfg.write_text(
+        'wifi:\n  ssid: "rover-prod"\n  password: "securepass"\n'
+        'logging:\n  level: "INFO"\n'
+        'hardware:\n  motors: 2\n  ultrasonic_sensors: 2\n  camera: true\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigValidationError, match="Insecure default Wi-Fi password"):
+        load_config(str(bad_cfg))

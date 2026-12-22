@@ -1,10 +1,10 @@
-# Configurazione produzione
+# Configurazione produzione (imposta ROVER_WIFI_PASSWORD via variabile d'ambiente)
 wifi:
   ssid: "rover-prod"
-  password: "securepass"
+  password: ""
 logging:
   level: "INFO"
 hardware:
   motors: 2
   ultrasonic_sensors: 2
-  camera: true 
+  camera: true
