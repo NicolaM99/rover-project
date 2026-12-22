@@ -1,3 +1,5 @@
+![Autonomous Rover — Modular Raspberry Pi 4 rover with OpenCV obstacle avoidance](docs/assets/cover.svg)
+
 # Rover Autonomo - Progetto Agile
 
 ## Descrizione
