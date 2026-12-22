@@ -1,13 +1,17 @@
-from flask import Flask, render_template
+"""Standalone entry point for the Rover web interface."""
+
+from __future__ import annotations
+
 import logging
+import os
 
-app = Flask(__name__)
+from communication.web_interface import create_app
+
 logger = logging.getLogger("WebApp")
-
-@app.route("/")
-def index():
-    logger.info("Accesso alla dashboard web.")
-    return render_template("index.html")
+app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True) 
+    host = os.environ.get("ROVER_HOST", "127.0.0.1")
+    port = int(os.environ.get("ROVER_PORT", "5000"))
+    debug = os.environ.get("ROVER_DEBUG", "0") == "1"
+    app.run(host=host, port=port, debug=debug)

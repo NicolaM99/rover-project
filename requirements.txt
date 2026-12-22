@@ -1,11 +1,5 @@
-flask
-opencv-python
-numpy
-scipy
-pyyaml
-pytest
-sphinx
-black
-flake8
-websockets
-sqlite3 
+flask>=3.0,<4.0
+numpy>=1.26,<3.0
+pyyaml>=6.0,<7.0
+pytest>=8.0,<9.0
+ruff>=0.6,<1.0
